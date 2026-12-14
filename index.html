@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مركز أوبيتال التعليمي - نظام الدفعات والمحاسبة</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6b1d2f">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --primary: #6b1d2f;
+      --primary-dark: #4c111f;
+      --primary-light: #8f2941;
+      --gold-bright: #f2cf74;
+      --gold-mid: #e2b549;
+      --gold-soft: #fffbf0;
+      --gold-border: #e5be63;
+      --bg: #faf7f8;
+      --card: #ffffff;
+      --text: #1e2430;
+      --muted: #64748b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #eadce1;
+      --shadow: 0 10px 24px rgba(107, 29, 47, 0.08);
+      --gold-shadow: 0 6px 16px rgba(226, 181, 73, 0.30);
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(242, 207, 116, 0.20) 0%, transparent 38%),
+        radial-gradient(circle at 90% 10%, rgba(143, 41, 65, 0.11) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(76, 17, 31, 0.22);
+      border-bottom: 3px solid var(--gold-mid);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 10px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 11px; }
+    .header-logo-frame {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(242, 207, 116, 0.35);
+    }
+    .header-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-logo-frame {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-mid);
+      background: linear-gradient(145deg, #fffdf8, #f7eed6);
+      padding: 3px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--gold-shadow);
+    }
+    .hero-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    header h1 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+    header .sub-brand { font-size: 0.76rem; color: #f9e8bc; display: block; margin-top: 2px; font-weight: 600; }
+    .user-role-tag {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-mid));
+      color: #3a1f05;
+      border: 1.5px solid #fff2cc;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+    .container { max-width: 1180px; margin: 22px auto; padding: 0 14px 40px; }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--gold-border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--gold-mid);
+      box-shadow: 0 12px 28px rgba(107, 29, 47, 0.11);
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed var(--gold-border);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 4px 14px rgba(107, 29, 47, 0.06);
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--gold-soft);
+      color: var(--text);
+      font-weight: 700;
+      transition: all 0.2s ease;
+      font-size: 0.88rem;
+    }
+    .tab-btn:hover {
+      background: #fdf2d2;
+      border-color: var(--gold-mid);
+      color: var(--primary-dark);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border-color: var(--gold-bright);
+      box-shadow: 0 4px 14px rgba(107, 29, 47, 0.24);
+    }
+
+    .login-role-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .login-role-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .login-role-row { grid-template-columns: 1fr; }
+    }
+    .role-choice-btn {
+      padding: 10px 10px;
+      border-radius: 13px;
+      border: 2px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .role-choice-btn:hover {
+      background: #fef3d4;
+      border-color: var(--gold-mid);
+      transform: translateY(-1px);
+    }
+    .role-choice-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border-color: var(--gold-bright);
+      box-shadow: 0 6px 16px rgba(107, 29, 47, 0.22);
+    }
+    .btn-admin-gold {
+      background: linear-gradient(135deg, #f6d885 0%, #e7bd52 55%, #d6a434 100%) !important;
+      color: #3a1f05 !important;
+      border: 2px solid #f7df9c !important;
+      font-weight: 900 !important;
+      box-shadow: var(--gold-shadow) !important;
+    }
+    .btn-admin-gold:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1.5px) !important;
+      box-shadow: 0 8px 20px rgba(226, 181, 73, 0.38) !important;
+    }
+    .role-choice-btn.btn-admin-gold.active {
+      background: linear-gradient(135deg, #f8e09b 0%, #ecc45b 55%, #dcac3c 100%) !important;
+      color: #2f1702 !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px rgba(107, 29, 47, 0.16), var(--gold-shadow) !important;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 13px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 11px;
+      font-size: 0.94rem;
+      margin-top: 5px;
+      background: #fffdf9;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(242, 207, 116, 0.28);
+      background: #fff;
+    }
+    label { font-size: 0.86rem; font-weight: 700; color: var(--text); display: block; margin-top: 8px; }
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border: 1.5px solid var(--gold-bright);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 12px;
+      transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(107, 29, 47, 0.18);
+    }
+    .btn:hover { opacity: 0.97; transform: translateY(-1px); }
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, var(--success));
+      border-color: #86efac;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-mid));
+      color: #3a1f05;
+      border-color: #f7df9c;
+      font-weight: 800;
+    }
+    .btn-pdf {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border-color: #99f6e4;
+    }
+    .btn-slate {
+      background: linear-gradient(135deg, #475569, #334155);
+      color: #fff;
+      border-color: #cbd5e1;
+    }
+    .btn-whatsapp {
+      background: #22c55e;
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; margin-top: 0; border-radius: 9px; }
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, var(--danger));
+      border-color: #fca5a5;
+    }
+    .btn-group-inline {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid #f0e3e8; text-align: right; vertical-align: middle; }
+    th {
+      background: linear-gradient(180deg, #fffaf0 0%, #f9f1f4 100%);
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--gold-border);
+      white-space: nowrap;
+    }
+    tr:hover td { background: #fffdf7; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
+    .badge-ok { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); border: 1px solid #fcd34d; }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+    .badge-staff { background: var(--gold-soft); color: #6e4707; border: 1.5px solid var(--gold-border); }
+    .alert-box { padding: 14px 16px; border-radius: 13px; margin-bottom: 12px; border-right: 5px solid; }
+    .alert-warn { background: var(--warning-bg); border-color: var(--warning); color: #78350f; }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+    .stat-card {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--gold-mid); }
+    .stat-card h3 { margin: 0; font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+    .stat-card p { margin: 8px 0 0; font-size: 1.34rem; font-weight: 900; color: var(--primary); }
+    .hidden { display: none !important; }
+    .login-box {
+      max-width: 460px;
+      margin: 34px auto;
+      text-align: center;
+      border: 2px solid var(--gold-mid);
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+    }
+    .center-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--gold-mid);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .parent-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .phone-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      direction: ltr;
+      display: inline-block;
+    }
+    .phone-link:hover { text-decoration: underline; }
+    .summary-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* النوافذ المنبثقة (التعديل ومعاينة الطباعة / PDF) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 24, 0.65);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 18px 10px;
+    }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 860px;
+      border-radius: 18px;
+      border: 2px solid var(--gold-mid);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      padding: 18px;
+      margin: auto;
+    }
+    .modal-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    /* قالب ورقة الطباعة والـ PDF */
+    #printSheet {
+      background: #fff;
+      color: #111827;
+      padding: 20px;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      direction: rtl;
+    }
+    .ps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .ps-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ps-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-mid);
+      object-fit: cover;
+      background: #fff;
+    }
+    .ps-center-name {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .ps-doc-title {
+      margin: 2px 0 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #374151;
+    }
+    .ps-meta-box {
+      text-align: left;
+      font-size: 0.8rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+    .ps-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      background: #fffdf8;
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+    .ps-info-item span { color: #64748b; font-weight: 600; }
+    .ps-info-item strong { color: #111827; font-weight: 800; }
+    .ps-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ps-stat {
+      border: 1px solid var(--gold-border);
+      background: #fffaf0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .ps-stat small { display: block; color: #64748b; font-weight: 700; font-size: 0.76rem; }
+    .ps-stat b { display: block; margin-top: 3px; font-size: 0.98rem; color: var(--primary); }
+    .ps-section-title {
+      margin: 14px 0 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-right: 4px solid var(--gold-mid);
+      padding-right: 8px;
+    }
+    #printSheet table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.8rem;
+    }
+    #printSheet th, #printSheet td {
+      border: 1px solid #d1d5db;
+      padding: 6px 7px;
+      text-align: right;
+    }
+    #printSheet th {
+      background: #f8f1f3;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    .ps-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--gold-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #4b5563;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      header, .container, #editEnrollmentModal, .no-print { display: none !important; }
+      #printModal {
+        display: block !important;
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #printModal .modal-box {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #printSheet {
+        border: none !important;
+        padding: 0 !important;
+      }
+      tr { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <div class="header-logo-frame">
+      <img class="center-logo-img" src="logo.png" alt="شعار المركز" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <h1 id="headerCenterName">مركز أوبيتال التعليمي</h1>
+      <span class="sub-brand">نظام إدارة دفعات الطلاب ومحاسبة الأساتذة (ل.س)</span>
+    </div>
+  </div>
+  <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+    <span id="activeRoleBadge" class="user-role-tag hidden"></span>
+    <button id="logoutBtn" class="btn btn-sm btn-danger hidden" onclick="logout()">تسجيل خروج</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- شاشة الدخول -->
+  <div id="loginView" class="card login-box">
+    <div class="hero-logo-frame">
+      <img class="center-logo-img" src="logo.png" alt="شعار المركز" onerror="this.style.display='none'">
+    </div>
+    <div class="center-pill" id="loginCenterPill">مركز أوبيتال التعليمي</div>
+    <h2 style="margin:4px 0 6px;">تسجيل الدخول</h2>
+    <p style="color:var(--muted); font-size:0.88rem; margin-top:0;">اختر الحساب للمتابعة</p>
+
+    <div class="login-role-stack">
+      <button class="role-choice-btn btn-admin-gold" id="roleAdminBtn" onclick="switchLoginRole('admin')">إدارة المركز (أدمن)</button>
+      <div class="login-role-row">
+        <button class="role-choice-btn active" id="roleParentBtn" onclick="switchLoginRole('parent')">ولي أمر طالب</button>
+        <button class="role-choice-btn" id="roleAccount2Btn" onclick="switchLoginRole('account2')">حساب 2</button>
+        <button class="role-choice-btn" id="roleTeacherBtn" onclick="switchLoginRole('teacher')">أستاذ</button>
+      </div>
+    </div>
+
+    <div id="parentLoginForm">
+      <label>أدخل كود الطالب الخاص</label>
+      <input type="text" id="studentCodeInput" placeholder="مثال: 1001">
+      <button class="btn" style="width:100%;" onclick="loginParent()">عرض بيانات الطالب والدفعات</button>
+    </div>
+
+    <div id="account2LoginForm" class="hidden">
+      <label id="account2PassLabel">كلمة مرور حساب 2</label>
+      <input type="password" id="account2PassInput" placeholder="كلمة المرور الافتراضية: 5678">
+      <button class="btn" style="width:100%;" id="account2LoginBtn" onclick="loginStaff('account2')">دخول حساب 2</button>
+    </div>
+
+    <div id="teacherLoginForm" class="hidden">
+      <label>أدخل كود الدخول الخاص بك كأستاذ</label>
+      <input type="text" id="teacherCodeInput" placeholder="مثال: T101">
+      <button class="btn" style="width:100%;" onclick="loginTeacher()">عرض حسابي ومستحقاتي</button>
+    </div>
+
+    <div id="adminLoginForm" class="hidden">
+      <label>كلمة مرور الإدارة</label>
+      <input type="password" id="adminPassInput" placeholder="كلمة المرور الافتراضية: 1234">
+      <button class="btn btn-admin-gold" style="width:100%;" onclick="loginStaff('admin')">دخول لوحة الإدارة</button>
+    </div>
+  </div>
+
+  <!-- لوحة الإدارة وحساب 2 -->
+  <div id="staffView" class="hidden">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBtnAlerts" onclick="showStaffTab('alertsTab', this)">التنبيهات والمتأخرون</button>
+      <button class="tab-btn" id="tabBtnStudents" onclick="showStaffTab('studentsTab', this)">الطلاب والمواد</button>
+      <button class="tab-btn" id="tabBtnPayments" onclick="showStaffTab('paymentsTab', this)">تسجيل دفعة</button>
+      <button class="tab-btn" id="tabBtnReports" onclick="showStaffTab('reportsTab', this)">التقارير وسجل المواد والطباعة</button>
+      <button class="tab-btn admin-only" id="tabBtnTeachers" onclick="showStaffTab('teachersTab', this)">محاسبة الأساتذة</button>
+      <button class="tab-btn admin-only" id="tabBtnSettings" onclick="showStaffTab('settingsTab', this)">إعدادات المركز</button>
+    </div>
+
+    <!-- التنبيهات -->
+    <div id="alertsTab" class="staff-section">
+      <div class="grid" style="margin-bottom:16px;">
+        <div class="stat-card"><h3>إجمالي المقبوضات</h3><p id="statTotalPaid">0 ل.س</p></div>
+        <div class="stat-card"><h3>تنبيهات أسبوعية (كل 7 أيام)</h3><p id="statWarnCount" style="color:var(--warning);">0</p></div>
+        <div class="stat-card"><h3>متأخرون لأكثر من شهر</h3><p id="statDangerCount" style="color:var(--danger);">0</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>قائمة التنبيهات النشطة (تذكير أسبوعي حتى الشهر ثم أحمر، وتُحذف فور الدفع)</span>
+        </div>
+        <div id="alertsList"></div>
+      </div>
+    </div>
+
+    <!-- الطلاب والمواد -->
+    <div id="studentsTab" class="staff-section hidden">
+      <div class="card">
+        <div class="card-title"><span>إضافة طالب جديد وتسجيله بمادة</span></div>
+        <div class="grid">
+          <div><label>اسم الطالب</label><input type="text" id="stName" placeholder="الاسم الثلاثي"></div>
+          <div><label>الصف الدراسي</label><input type="text" id="stGrade" placeholder="مثال: بكالوريا علمي"></div>
+          <div><label>العام الدراسي</label><input type="text" id="stAcademicYear" placeholder="مثال: 2026-2027"></div>
+          <div><label>رقم هاتف / واتساب ولي الأمر</label><input type="text" id="stPhone" placeholder="مثال: 963932318554"></div>
+          <div><label>كود دخول الطالب (يُعطى للأهل)</label><input type="text" id="stCode" placeholder="مثال: 1001"></div>
+        </div>
+        <hr style="margin:16px 0; border:0; border-top:1.5px dashed var(--gold-border);">
+        <div class="grid">
+          <div><label>المادة الدراسية</label><input type="text" id="subName" placeholder="مثال: رياضيات"></div>
+          <div>
+            <label>الأستاذ المسؤول عن المادة</label>
+            <select id="subTeacher"></select>
+          </div>
+          <div>
+            <label>نظام الدفع</label>
+            <select id="subPayType">
+              <option value="monthly">شهري (يُحسب من تاريخ تسجيل الطالب)</option>
+              <option value="installments">دفعات / كورس كامل</option>
+            </select>
+          </div>
+          <div><label>قيمة القسط / الدفعة (ل.س)</label><input type="number" id="subAmount" placeholder="مثال: 150000"></div>
+          <div><label>تاريخ تسجيل الطالب في المادة</label><input type="date" id="subStartDate"></div>
+        </div>
+        <button class="btn" onclick="addStudentEnrollment()">حفظ الطالب والمادة</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>قائمة الطلاب والمواد المسجلة</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>الكود</th><th>الطالب</th><th>الصف</th><th>العام الدراسي</th><th>رقم الهاتف</th>
+                <th>المادة</th><th>الأستاذ</th><th>النظام</th><th>القسط (ل.س)</th><th>تاريخ التسجيل</th><th>الحالة</th><th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- تسجيل دفعة -->
+    <div id="paymentsTab" class="staff-section hidden">
+      <div class="card">
+        <div class="card-title"><span>تسجيل دفعة مالية من طالب</span></div>
+        <div class="grid">
+          <div>
+            <label>اختر الطالب والمادة</label>
+            <select id="payEnrollmentSelect"></select>
+          </div>
+          <div><label>المبلغ المدفوع (ل.س)</label><input type="number" id="payAmountInput" placeholder="أدخل القيمة بالليرة السورية"></div>
+          <div><label>تاريخ الدفع</label><input type="date" id="payDateInput"></div>
+          <div><label>ملاحظة (اختياري)</label><input type="text" id="payNoteInput" placeholder="مثال: قسط الشهر الأول"></div>
+        </div>
+        <button class="btn btn-success" onclick="recordPayment()">تأكيد الدفعة وإلغاء التنبيه</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>سجل الدفعات المسددة</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>#</th><th>التاريخ</th><th>الطالب</th><th>الصف</th><th>العام الدراسي</th><th>المادة</th><th>المبلغ المدفوع</th><th>سُجِّلت بواسطة</th><th>ملاحظة</th><th class="admin-only">حذف</th></tr>
+            </thead>
+            <tbody id="paymentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- التقارير وسجل المواد والطباعة -->
+    <div id="reportsTab" class="staff-section hidden">
+
+      <!-- 1. سجل الطلاب حسب المادة -->
+      <div class="card">
+        <div class="card-title">
+          <span>سجل الطلاب المسجلين حسب المادة (بديل السجل الورقي)</span>
+          <div class="btn-group-inline">
+            <button class="btn btn-sm" onclick="openSubjectRosterReport(false)">🖨️ معاينة وطباعة السجل</button>
+            <button class="btn btn-sm btn-pdf" onclick="openSubjectRosterReport(true)">📄 تنزيل PDF</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div>
+            <label>اختر المادة</label>
+            <select id="rosterSubjectFilter" onchange="renderSubjectRoster()"></select>
+          </div>
+          <div>
+            <label>العام الدراسي</label>
+            <select id="rosterYearFilter" onchange="renderSubjectRoster()"></select>
+          </div>
+          <div>
+            <label>الصف الدراسي</label>
+            <select id="rosterGradeFilter" onchange="renderSubjectRoster()"></select>
+          </div>
+        </div>
+        <div class="summary-strip" id="rosterSummaryStrip">إجمالي المسجلين في هذا السجل: 0</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>الكود</th><th>اسم الطالب</th><th>الصف</th><th>العام الدراسي</th>
+                <th>رقم الهاتف</th><th>المادة</th><th>الأستاذ</th><th>تاريخ التسجيل</th><th>القسط (ل.س)</th><th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="rosterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. كشف حساب طالب لمادة محددة -->
+      <div class="card">
+        <div class="card-title"><span>طباعة / تنزيل PDF لكشف حساب طالب لمادة محددة</span></div>
+        <div class="grid">
+          <div>
+            <label>اختر الطالب</label>
+            <select id="repStudentSelect" onchange="updateReportStudentSubjects()"></select>
+          </div>
+          <div>
+            <label>اختر المادة المسجلة للطالب</label>
+            <select id="repStudentSubjectSelect"></select>
+          </div>
+        </div>
+        <div class="btn-group-inline" style="margin-top:12px;">
+          <button class="btn" style="margin-top:0;" onclick="openStudentStatementFromPicker(false)">🖨️ معاينة وطباعة كشف الطالب</button>
+          <button class="btn btn-pdf" style="margin-top:0;" onclick="openStudentStatementFromPicker(true)">📄 تنزيل PDF لكشف الطالب</button>
+        </div>
+      </div>
+
+      <!-- 3. كشف حساب ودفعات أستاذ (للأدمن فقط) -->
+      <div class="card admin-only">
+        <div class="card-title"><span>طباعة / تنزيل PDF لسجل الدفعات وكشف حساب أستاذ</span></div>
+        <div class="grid">
+          <div>
+            <label>اختر الأستاذ</label>
+            <select id="repTeacherSelect"></select>
+          </div>
+          <div>
+            <label>نطاق الكشف</label>
+            <select id="repTeacherScope" onchange="toggleRepTeacherMonth()">
+              <option value="month">شهر محدد</option>
+              <option value="all">كامل السجل (كل الأشهر)</option>
+            </select>
+          </div>
+          <div id="repTeacherMonthWrap">
+            <label>اختر الشهر</label>
+            <input type="month" id="repTeacherMonth">
+          </div>
+        </div>
+        <div class="btn-group-inline" style="margin-top:12px;">
+          <button class="btn" style="margin-top:0;" onclick="openTeacherStatementFromPicker(false)">🖨️ معاينة وطباعة كشف الأستاذ</button>
+          <button class="btn btn-pdf" style="margin-top:0;" onclick="openTeacherStatementFromPicker(true)">📄 تنزيل PDF لكشف الأستاذ</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- محاسبة الأساتذة (أدمن فقط) -->
+    <div id="teachersTab" class="staff-section admin-only hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>إضافة أستاذ وتحديد طريقة المحاسبة وكود دخوله</span>
+          <button class="btn btn-sm btn-gold" onclick="loadSampleTeachers(true)">تنزيل البيانات الأولية للأساتذة</button>
+        </div>
+        <div class="grid">
+          <div><label>اسم الأستاذ</label><input type="text" id="tName" placeholder="مثال: أ. محمد البودي"></div>
+          <div><label>المادة</label><input type="text" id="tSubject" placeholder="مثال: رياضيات"></div>
+          <div><label>كود دخول الأستاذ (اختياري - يُولّد تلقائياً)</label><input type="text" id="tAccessCode" placeholder="مثال: T101"></div>
+          <div>
+            <label>نظام المحاسبة الشهري</label>
+            <select id="tCalcType" onchange="toggleTeacherRateLabel()">
+              <option value="percent">نسبة مئوية (%) من مدفوعات طلابه</option>
+              <option value="per_student">مبلغ محدد (ل.س) عن كل طالب دفع</option>
+              <option value="fixed">راتب شهري ثابت (ل.س)</option>
+            </select>
+          </div>
+          <div>
+            <label id="tRateLabel">النسبة المئوية (%)</label>
+            <input type="number" id="tRateValue" placeholder="مثال: 60">
+          </div>
+        </div>
+        <button class="btn" onclick="addTeacher()">إضافة الأستاذ</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>كشف محاسبة الأساتذة الشهري (يمكن التسليم على دفعات مع ملاحظة)</span></div>
+        <label style="max-width:250px;">اختر الشهر للمحاسبة:</label>
+        <input type="month" id="teacherMonthFilter" style="max-width:250px;" onchange="renderTeachers()">
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>الأستاذ</th><th>كود الدخول</th><th>المادة</th><th>نظام الحساب</th><th>عدد الطلاب الدافعين</th>
+                <th>إجمالي تحصيل الطلاب</th><th>مستحقات الأستاذ</th><th>المسلم له</th><th>المتبقي</th><th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="teachersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>سجل الدفعات المسلمة للأساتذة والملاحظات</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>#</th><th>التاريخ</th><th>الشهر</th><th>الأستاذ</th><th>المبلغ المسلم</th><th>ملاحظة</th><th>حذف</th></tr>
+            </thead>
+            <tbody id="teacherPayoutsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- الإعدادات (أدمن فقط) -->
+    <div id="settingsTab" class="staff-section admin-only hidden">
+      <div class="card">
+        <div class="card-title"><span>بيانات المركز، الشعار، حساب 2، والربط السحابي</span></div>
+        <div class="grid">
+          <div>
+            <label>اسم المركز التعليمي</label>
+            <input type="text" id="centerNameInput" placeholder="مركز أوبيتال التعليمي">
+          </div>
+          <div>
+            <label>اسم حساب 2 (يمكن تغييره لاسم شخص محدد)</label>
+            <input type="text" id="account2NameInput" placeholder="حساب 2">
+          </div>
+        </div>
+        <div class="grid">
+          <div>
+            <label>مسار أو اسم ملف اللوغو (الافتراضي: logo.png)</label>
+            <input type="text" id="logoPathInput" placeholder="logo.png">
+          </div>
+          <div>
+            <label>أو اختيار صورة اللوغو من الهاتف مباشرة</label>
+            <input type="file" id="logoFileInput" accept="image/*" onchange="uploadLogoFile(event)">
+          </div>
+        </div>
+        <div class="grid">
+          <div>
+            <label>كلمة مرور حساب 2 (الحالية: 5678)</label>
+            <input type="text" id="newAccount2PassInput" placeholder="اتركه فارغاً للإبقاء على الحالية">
+          </div>
+          <div>
+            <label>كلمة مرور الأدمن (الحالية: 1234)</label>
+            <input type="text" id="newAdminPass" placeholder="اتركه فارغاً للإبقاء على الحالية">
+          </div>
+        </div>
+        <label>رابط Firebase Realtime Database (للمزامنة الفورية مع الأهالي وحساب 2 والأساتذة)</label>
+        <input type="text" id="firebaseUrlInput" placeholder="https://obital-center-default-rtdb.firebaseio.com">
+        <button class="btn" onclick="saveSettings()">حفظ الإعدادات</button>
+        <hr style="margin:18px 0; border:0; border-top:1.5px dashed var(--gold-border);">
+        <button class="btn btn-gold" onclick="loadSampleTeachers(true)">تنزيل البيانات الأولية للأساتذة</button>
+        <button class="btn btn-success" onclick="exportData()">تصدير نسخة احتياطية (JSON)</button>
+        <input type="file" id="importFile" style="display:none;" onchange="importData(event)">
+        <button class="btn" style="background:#374151;" onclick="document.getElementById('importFile').click()">استيراد نسخة احتياطية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- واجهة الأستاذ (يرى حسابه حصراً) -->
+  <div id="teacherView" class="hidden">
+    <div class="card">
+      <div class="parent-head">
+        <div class="header-logo-frame">
+          <img class="center-logo-img" src="logo.png" alt="شعار المركز" onerror="this.style.display='none'">
+        </div>
+        <div style="flex:1;">
+          <div class="center-pill" id="teacherCenterPill" style="margin-bottom:4px;">مركز أوبيتال التعليمي</div>
+          <h2 id="tPortalName" style="margin:2px 0; color:var(--primary);"></h2>
+        </div>
+        <div class="btn-group-inline">
+          <button class="btn btn-sm" onclick="openOwnTeacherPortalReport(false)">🖨️ طباعة كشفي</button>
+          <button class="btn btn-sm btn-pdf" onclick="openOwnTeacherPortalReport(true)">📄 تنزيل PDF</button>
+        </div>
+      </div>
+      <p id="tPortalMeta" style="color:var(--muted); margin-top:4px;"></p>
+
+      <label style="max-width:250px;">اختر الشهر لعرض كشفك:</label>
+      <input type="month" id="teacherPortalMonth" style="max-width:250px;" onchange="renderTeacherPortal()">
+
+      <div class="grid" style="margin:16px 0;">
+        <div class="stat-card"><h3>إجمالي تحصيل طلابي</h3><p id="tpCollected">0 ل.س</p></div>
+        <div class="stat-card"><h3>إجمالي مستحقاتي</h3><p id="tpDue" style="color:var(--primary);">0 ل.س</p></div>
+        <div class="stat-card"><h3>المستلم فعلياً</h3><p id="tpPaidOut" style="color:var(--success);">0 ل.س</p></div>
+        <div class="stat-card"><h3>المتبقي لي</h3><p id="tpRemaining" style="color:var(--danger);">0 ل.س</p></div>
+      </div>
+
+      <h3 style="color:var(--primary);">سجل الدفعات المسلمة لي والملاحظات</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>التاريخ</th><th>الشهر</th><th>المبلغ المسلم</th><th>ملاحظة الإدارة</th></tr></thead>
+          <tbody id="tpPayoutsBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="color:var(--primary); margin-top:20px;">الدفعات المسجلة لموادي في الشهر المحدد</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>التاريخ</th><th>المادة</th><th>المبلغ المدفوع</th><th>ملاحظة</th></tr></thead>
+          <tbody id="tpPaymentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- واجهة ولي الأمر -->
+  <div id="parentView" class="hidden">
+    <div class="card">
+      <div class="parent-head">
+        <div class="header-logo-frame">
+          <img class="center-logo-img" src="logo.png" alt="شعار المركز" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="center-pill" id="parentCenterPill" style="margin-bottom:4px;">مركز أوبيتال التعليمي</div>
+          <h2 id="pStudentTitle" style="margin:2px 0; color:var(--primary);"></h2>
+        </div>
+      </div>
+      <p id="pStudentGrade" style="color:var(--muted); margin-top:4px;"></p>
+      <div id="pAlertsArea"></div>
+      <h3 style="color:var(--primary);">المواد والأقساط المسجلة</h3>
+      <div id="pEnrollmentsArea"></div>
+      <h3 style="color:var(--primary);">سجل الدفعات المسددة</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>المادة</th><th>المبلغ المدفوع</th><th>تاريخ الدفع</th><th>ملاحظة</th></tr></thead>
+          <tbody id="pPaymentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- نافذة تعديل بيانات تسجيل طالب (أدمن فقط) -->
+<div id="editEnrollmentModal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:640px;">
+    <div class="modal-toolbar">
+      <strong style="color:var(--primary); font-size:1.05rem;">تعديل بيانات الطالب والمادة (يحفظ نفس سجل الدفعات)</strong>
+      <button class="btn btn-sm btn-danger" onclick="closeEditEnrollmentModal()">إغلاق</button>
+    </div>
+    <input type="hidden" id="editEnrId">
+    <div class="grid">
+      <div><label>اسم الطالب</label><input type="text" id="editStName"></div>
+      <div><label>الصف الدراسي</label><input type="text" id="editStGrade"></div>
+      <div><label>العام الدراسي</label><input type="text" id="editStAcademicYear"></div>
+      <div><label>رقم الهاتف / واتساب</label><input type="text" id="editStPhone"></div>
+      <div><label>كود الطالب</label><input type="text" id="editStCode"></div>
+      <div><label>المادة</label><input type="text" id="editSubName"></div>
+      <div><label>الأستاذ المسؤول</label><select id="editSubTeacher"></select></div>
+      <div>
+        <label>نظام الدفع</label>
+        <select id="editSubPayType">
+          <option value="monthly">شهري</option>
+          <option value="installments">دفعات / كورس كامل</option>
+        </select>
+      </div>
+      <div><label>قيمة القسط (ل.س)</label><input type="number" id="editSubAmount"></div>
+      <div><label>تاريخ التسجيل</label><input type="date" id="editSubStartDate"></div>
+    </div>
+    <div class="btn-group-inline" style="margin-top:16px;">
+      <button class="btn btn-success" style="margin-top:0;" onclick="saveEditedEnrollment()">حفظ التعديلات</button>
+      <button class="btn btn-slate" style="margin-top:0;" onclick="closeEditEnrollmentModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة معاينة الطباعة وتنزيل PDF -->
+<div id="printModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-toolbar no-print">
+      <strong id="printModalHeading" style="color:var(--primary); font-size:1.02rem;">معاينة الكشف للطباعة / PDF</strong>
+      <div class="btn-group-inline">
+        <button class="btn btn-sm" onclick="executePrint()">🖨️ طباعة الآن</button>
+        <button id="downloadPdfBtn" class="btn btn-sm btn-pdf" onclick="downloadCurrentReportPDF()">📄 تنزيل ملف PDF</button>
+        <button class="btn btn-sm btn-danger" onclick="closePrintModal()">✖️ إغلاق</button>
+      </div>
+    </div>
+    <div id="printSheet"></div>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_FIREBASE_URL = 'https://obital-center-default-rtdb.firebaseio.com';
+
+  const INITIAL_TEACHERS = [
+    { id: 'T_MATH', accessCode: 'T101', name: 'أ. محمد البودي', subject: 'رياضيات', calcType: 'percent', rate: 60 },
+    { id: 'T_PHYS', accessCode: 'T102', name: 'أ. علي رجوب', subject: 'فيزياء', calcType: 'percent', rate: 60 },
+    { id: 'T_ARAB', accessCode: 'T103', name: 'أ. فادي جديد', subject: 'لغة عربية', calcType: 'percent', rate: 60 },
+    { id: 'T_ENG',  accessCode: 'T104', name: 'أ. مها علي', subject: 'لغة إنكليزية', calcType: 'percent', rate: 60 },
+    { id: 'T_SCI',  accessCode: 'T105', name: 'أ. ساري سلوم', subject: 'علوم', calcType: 'percent', rate: 60 },
+    { id: 'T_CHEM', accessCode: 'T106', name: 'أ. ملهم عسكر', subject: 'كيمياء', calcType: 'percent', rate: 60 },
+    { id: 'T_PHIL', accessCode: 'T107', name: 'أ. يعرب عبدة', subject: 'فلسفة', calcType: 'percent', rate: 60 },
+    { id: 'T_GEO',  accessCode: 'T108', name: 'أ. أيمن ديبو', subject: 'جغرافيا', calcType: 'percent', rate: 60 },
+    { id: 'T_RUS',  accessCode: 'T109', name: 'أ. كرم حسن', subject: 'لغة روسية', calcType: 'percent', rate: 60 },
+    { id: 'T_FR',   accessCode: 'T110', name: 'الآنسة زويا علي ديب', subject: 'لغة فرنسية', calcType: 'percent', rate: 60 }
+  ];
+
+  let currentSessionRole = null;
+  let loggedInTeacherId = null;
+  let currentReportFilename = 'orbital_report';
+
+  let db = {
+    centerName: 'مركز أوبيتال التعليمي',
+    account2Name: 'حساب 2',
+    logoSrc: 'logo.png',
+    adminPass: '1234',
+    account2Pass: '5678',
+    firebaseUrl: DEFAULT_FIREBASE_URL,
+    seededTeachers: false,
+    teachers: [],
+    enrollments: [],
+    payments: [],
+    teacherPayouts: []
+  };
+
+  function todayStr() { return new Date().toISOString().split('T')[0]; }
+  function currentMonthStr() { return new Date().toISOString().slice(0, 7); }
+  function defaultAcademicYear() {
+    const now = new Date();
+    const y = now.getFullYear();
+    return now.getMonth() >= 7 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
+  }
+  function formatSYP(num) { return Number(num || 0).toLocaleString('ar-SY') + ' ل.س'; }
+  function escapeHtml(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function sanitizeFilename(name) {
+    return String(name || 'report').replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_');
+  }
+
+  function normalizeDBArrays() {
+    if (!Array.isArray(db.teachers)) db.teachers = [];
+    if (!Array.isArray(db.enrollments)) db.enrollments = [];
+    if (!Array.isArray(db.payments)) db.payments = [];
+    if (!Array.isArray(db.teacherPayouts)) db.teacherPayouts = [];
+  }
+
+  function applyCenterBranding() {
+    const cname = db.centerName || 'مركز أوبيتال التعليمي';
+    const acc2 = (db.account2Name || 'حساب 2').trim() || 'حساب 2';
+    const logo = (db.logoSrc || 'logo.png').trim() || 'logo.png';
+
+    document.title = cname + ' - نظام الدفعات والمحاسبة';
+    document.getElementById('headerCenterName').innerText = cname;
+    document.getElementById('loginCenterPill').innerText = cname;
+    document.getElementById('parentCenterPill').innerText = cname;
+    document.getElementById('teacherCenterPill').innerText = cname;
+    document.getElementById('centerNameInput').value = cname;
+    document.getElementById('account2NameInput').value = acc2;
+    document.getElementById('logoPathInput').value = logo.startsWith('data:') ? 'صورة مختارة من الجهاز' : logo;
+
+    document.querySelectorAll('.center-logo-img').forEach(img => {
+      img.style.display = 'block';
+      img.src = logo;
+    });
+
+    document.getElementById('roleAccount2Btn').innerText = acc2;
+    document.getElementById('account2PassLabel').innerText = `كلمة مرور ${acc2}`;
+    document.getElementById('account2LoginBtn').innerText = `دخول ${acc2}`;
+  }
+
+  function uploadLogoFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      db.logoSrc = ev.target.result;
+      saveDB();
+      alert('تم تحديث شعار المركز بنجاح!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function applyRolePermissions() {
+    const isAdmin = currentSessionRole === 'admin';
+    document.querySelectorAll('.admin-only').forEach(el => {
+      el.classList.toggle('hidden', !isAdmin);
+    });
+    const badge = document.getElementById('activeRoleBadge');
+    if (currentSessionRole === 'admin') {
+      badge.innerText = 'الإدارة (أدمن)';
+      badge.classList.remove('hidden');
+    } else if (currentSessionRole === 'account2') {
+      badge.innerText = db.account2Name || 'حساب 2';
+      badge.classList.remove('hidden');
+    } else if (currentSessionRole === 'teacher') {
+      const t = db.teachers.find(x => x.id === loggedInTeacherId);
+      badge.innerText = t ? `أستاذ: ${t.name}` : 'أستاذ';
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
+
+  function ensureTeacherCodes() {
+    db.teachers.forEach((t, idx) => {
+      if (!t.accessCode) t.accessCode = `T${201 + idx}`;
+    });
+  }
+
+  function loadSampleTeachers(force = false) {
+    if (!force && db.seededTeachers) return;
+    if (force && db.teachers.length > 0 && !confirm('هل تريدين تنزيل / استعادة القائمة الأولية للأساتذة؟')) return;
+    const existingIds = new Set(db.teachers.map(t => t.id));
+    INITIAL_TEACHERS.forEach(item => {
+      if (!existingIds.has(item.id)) {
+        db.teachers.push({ ...item });
+      }
+    });
+    ensureTeacherCodes();
+    db.seededTeachers = true;
+    saveDB();
+    if (force) alert('تم تنزيل البيانات الأولية للأساتذة مع أكواد الدخول بنجاح!');
+  }
+
+  async function loadDB() {
+    const local = localStorage.getItem('center_acc_db');
+    if (local) {
+      try { db = { ...db, ...JSON.parse(local) }; } catch (e) {}
+    }
+    if (!db.firebaseUrl) db.firebaseUrl = DEFAULT_FIREBASE_URL;
+    normalizeDBArrays();
+
+    if (db.firebaseUrl) {
+      try {
+        const res = await fetch(db.firebaseUrl.replace(/\/$/, '') + '/data.json');
+        const remote = await res.json();
+        if (remote) {
+          db = { ...db, ...remote };
+          if (!db.firebaseUrl) db.firebaseUrl = DEFAULT_FIREBASE_URL;
+          normalizeDBArrays();
+          localStorage.setItem('center_acc_db', JSON.stringify(db));
+        }
+      } catch (e) { console.log('Offline or Firebase error', e); }
+    }
+    if (!db.account2Pass) db.account2Pass = db.secretaryPass || '5678';
+    if (!db.account2Name) db.account2Name = db.secretaryName || 'حساب 2';
+    if (!db.logoSrc) db.logoSrc = 'logo.png';
+    if (!db.seededTeachers && db.teachers.length === 0) {
+      db.teachers = INITIAL_TEACHERS.map(item => ({ ...item }));
+      db.seededTeachers = true;
+      localStorage.setItem('center_acc_db', JSON.stringify(db));
+    }
+    ensureTeacherCodes();
+    applyCenterBranding();
+  }
+
+  async function saveDB() {
+    normalizeDBArrays();
+    ensureTeacherCodes();
+    localStorage.setItem('center_acc_db', JSON.stringify(db));
+    if (db.firebaseUrl) {
+      try {
+        await fetch(db.firebaseUrl.replace(/\/$/, '') + '/data.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(db)
+        });
+      } catch (e) { console.log('Sync error', e); }
+    }
+    applyCenterBranding();
+    refreshAll();
+  }
+
+  function getEnrollmentStatus(enr) {
+    const enrPayments = db.payments.filter(p => p.enrollmentId === enr.id);
+    const totalPaid = enrPayments.reduce((s, p) => s + Number(p.amount), 0);
+    const start = new Date(enr.startDate);
+    const now = new Date();
+    const daysSinceStart = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+
+    if (enr.payType === 'monthly') {
+      const monthsElapsed = Math.max(1, Math.floor(daysSinceStart / 30) + 1);
+      const paidMonths = Number(enr.amount) > 0 ? Math.floor(totalPaid / Number(enr.amount)) : 0;
+
+      if (paidMonths >= monthsElapsed) {
+        return { status: 'paid', label: 'مسدد بالكامل', daysOverdue: 0, weekNum: 0, dueAmount: 0, totalPaid };
+      }
+
+      const dueDate = new Date(start);
+      dueDate.setDate(dueDate.getDate() + (paidMonths * 30));
+      const daysOverdue = Math.floor((now - dueDate) / (1000 * 60 * 60 * 24));
+      const dueAmount = Math.max(0, (monthsElapsed - paidMonths) * Number(enr.amount) - (totalPaid % Number(enr.amount)));
+
+      if (daysOverdue >= 30) {
+        return { status: 'danger', label: `متأخر منذ ${daysOverdue} يوم (تجاوز الشهر)`, daysOverdue, weekNum: 4, dueAmount, totalPaid };
+      } else if (daysOverdue >= 0) {
+        const weekNum = Math.floor(daysOverdue / 7) + 1;
+        return { status: 'warn', label: `مستحق الدفع (تنبيه أسبوعي #${weekNum} - مضى ${daysOverdue} يوم)`, daysOverdue, weekNum, dueAmount, totalPaid };
+      }
+    } else {
+      const dueAmount = Math.max(0, Number(enr.amount) - totalPaid);
+      if (dueAmount <= 0) return { status: 'paid', label: 'مسدد بالكامل', daysOverdue: 0, weekNum: 0, dueAmount: 0, totalPaid };
+      if (daysSinceStart >= 30) return { status: 'danger', label: `متبقي دفعة منذ ${daysSinceStart} يوم`, daysOverdue: daysSinceStart, weekNum: 4, dueAmount, totalPaid };
+      const weekNum = Math.floor(daysSinceStart / 7) + 1;
+      return { status: 'warn', label: `دفعة مستحقة (تنبيه أسبوعي #${weekNum})`, daysOverdue: daysSinceStart, weekNum, dueAmount, totalPaid };
+    }
+    return { status: 'paid', label: 'مسدد', daysOverdue: 0, weekNum: 0, dueAmount: 0, totalPaid };
+  }
+
+  function switchLoginRole(role) {
+    document.getElementById('roleParentBtn').classList.toggle('active', role === 'parent');
+    document.getElementById('roleAccount2Btn').classList.toggle('active', role === 'account2');
+    document.getElementById('roleTeacherBtn').classList.toggle('active', role === 'teacher');
+    document.getElementById('roleAdminBtn').classList.toggle('active', role === 'admin');
+
+    document.getElementById('parentLoginForm').classList.toggle('hidden', role !== 'parent');
+    document.getElementById('account2LoginForm').classList.toggle('hidden', role !== 'account2');
+    document.getElementById('teacherLoginForm').classList.toggle('hidden', role !== 'teacher');
+    document.getElementById('adminLoginForm').classList.toggle('hidden', role !== 'admin');
+  }
+
+  async function loginStaff(role) {
+    await loadDB();
+    if (role === 'admin') {
+      const pass = document.getElementById('adminPassInput').value;
+      if (pass !== db.adminPass) return alert('كلمة مرور الإدارة غير صحيحة');
+      currentSessionRole = 'admin';
+    } else {
+      const pass = document.getElementById('account2PassInput').value;
+      if (pass !== db.account2Pass) return alert(`كلمة مرور ${db.account2Name || 'حساب 2'} غير صحيحة`);
+      currentSessionRole = 'account2';
+    }
+    loggedInTeacherId = null;
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('staffView').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    showStaffTab('alertsTab', document.getElementById('tabBtnAlerts'));
+    applyRolePermissions();
+    refreshAll();
+  }
+
+  async function loginTeacher() {
+    await loadDB();
+    const code = document.getElementById('teacherCodeInput').value.trim();
+    const teacher = db.teachers.find(t => String(t.accessCode || '').trim().toLowerCase() === code.toLowerCase());
+    if (!teacher) {
+      return alert('لم يتم العثور على أستاذ بهذا الكود. تأكد من كود الدخول من إدارة المركز.');
+    }
+    currentSessionRole = 'teacher';
+    loggedInTeacherId = teacher.id;
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('teacherView').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    document.getElementById('teacherPortalMonth').value = currentMonthStr();
+    applyRolePermissions();
+    renderTeacherPortal();
+  }
+
+  async function loginParent() {
+    await loadDB();
+    const code = document.getElementById('studentCodeInput').value.trim();
+    const studentEnrs = db.enrollments.filter(e => e.code === code);
+    if (studentEnrs.length === 0) {
+      alert('لم يتم العثور على طالب بهذا الكود. تأكد من الكود من إدارة المركز.');
+      return;
+    }
+    currentSessionRole = 'parent';
+    loggedInTeacherId = null;
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('parentView').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    applyRolePermissions();
+    renderParentView(code);
+  }
+
+  function logout() {
+    currentSessionRole = null;
+    loggedInTeacherId = null;
+    document.getElementById('staffView').classList.add('hidden');
+    document.getElementById('teacherView').classList.add('hidden');
+    document.getElementById('parentView').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    document.getElementById('activeRoleBadge').classList.add('hidden');
+    document.getElementById('loginView').classList.remove('hidden');
+  }
+
+  function showStaffTab(tabId, btn) {
+    if ((tabId === 'teachersTab' || tabId === 'settingsTab') && currentSessionRole !== 'admin') {
+      return alert('هذا القسم مخصص لإدارة المركز فقط.');
+    }
+    document.querySelectorAll('.staff-section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(tabId).classList.remove('hidden');
+    document.querySelectorAll('#staffView .tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (tabId === 'reportsTab') renderReportsControls();
+  }
+
+  function toggleTeacherRateLabel() {
+    const type = document.getElementById('tCalcType').value;
+    const lbl = document.getElementById('tRateLabel');
+    if (type === 'percent') lbl.innerText = 'النسبة المئوية (%)';
+    else if (type === 'per_student') lbl.innerText = 'المبلغ عن كل طالب (ل.س)';
+    else lbl.innerText = 'الراتب الشهري الثابت (ل.س)';
+  }
+
+  function addTeacher() {
+    if (currentSessionRole !== 'admin') return alert('غير مسموح لحساب 2');
+    const name = document.getElementById('tName').value.trim();
+    const subject = document.getElementById('tSubject').value.trim();
+    const accessCode = document.getElementById('tAccessCode').value.trim() || ('T' + String(Date.now()).slice(-4));
+    const calcType = document.getElementById('tCalcType').value;
+    const rate = Number(document.getElementById('tRateValue').value);
+    if (!name || !subject || !rate) return alert('يرجى تعبئة اسم الأستاذ والمادة والقيمة');
+    db.teachers.push({ id: 'T' + Date.now(), accessCode, name, subject, calcType, rate });
+    document.getElementById('tName').value = '';
+    document.getElementById('tSubject').value = '';
+    document.getElementById('tAccessCode').value = '';
+    document.getElementById('tRateValue').value = '';
+    saveDB();
+  }
+
+  function editTeacherRate(teacherId) {
+    if (currentSessionRole !== 'admin') return alert('غير مسموح لحساب 2');
+    const t = db.teachers.find(x => x.id === teacherId);
+    if (!t) return;
+    const newRate = prompt(`تعديل قيمة الحساب للأستاذ (${t.name}) - الحالي: ${t.rate}`, t.rate);
+    if (newRate === null || isNaN(newRate) || Number(newRate) < 0) return;
+    const newCode = prompt(`تعديل كود دخول الأستاذ (${t.name}) - الحالي: ${t.accessCode || ''}`, t.accessCode || '');
+    t.rate = Number(newRate);
+    if (newCode !== null && newCode.trim() !== '') t.accessCode = newCode.trim();
+    saveDB();
+  }
+
+  function addStudentEnrollment() {
+    const studentName = document.getElementById('stName').value.trim();
+    const grade = document.getElementById('stGrade').value.trim();
+    const academicYear = document.getElementById('stAcademicYear').value.trim() || defaultAcademicYear();
+    const phone = document.getElementById('stPhone').value.trim();
+    const code = document.getElementById('stCode').value.trim();
+    const subject = document.getElementById('subName').value.trim();
+    const teacherId = document.getElementById('subTeacher').value;
+    const payType = document.getElementById('subPayType').value;
+    const amount = Number(document.getElementById('subAmount').value);
+    const startDate = document.getElementById('subStartDate').value || todayStr();
+
+    if (!studentName || !code || !subject || !amount) return alert('يرجى إدخال اسم الطالب والكود والمادة والقيمة');
+    db.enrollments.push({
+      id: 'E' + Date.now(), code, studentName, grade, academicYear, phone, subject, teacherId, payType, amount, startDate
+    });
+    document.getElementById('subName').value = '';
+    document.getElementById('subAmount').value = '';
+    saveDB();
+  }
+
+  function openEditEnrollmentModal(enrId) {
+    if (currentSessionRole !== 'admin') return alert('تعديل السجلات متاح للأدمن فقط');
+    const enr = db.enrollments.find(e => e.id === enrId);
+    if (!enr) return;
+    document.getElementById('editEnrId').value = enr.id;
+    document.getElementById('editStName').value = enr.studentName || '';
+    document.getElementById('editStGrade').value = enr.grade || '';
+    document.getElementById('editStAcademicYear').value = enr.academicYear || defaultAcademicYear();
+    document.getElementById('editStPhone').value = enr.phone || '';
+    document.getElementById('editStCode').value = enr.code || '';
+    document.getElementById('editSubName').value = enr.subject || '';
+    document.getElementById('editSubTeacher').innerHTML = '<option value="">-- اختر الأستاذ --</option>' +
+      db.teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${escapeHtml(t.subject)})</option>`).join('');
+    document.getElementById('editSubTeacher').value = enr.teacherId || '';
+    document.getElementById('editSubPayType').value = enr.payType || 'monthly';
+    document.getElementById('editSubAmount').value = enr.amount || 0;
+    document.getElementById('editSubStartDate').value = enr.startDate || todayStr();
+    document.getElementById('editEnrollmentModal').classList.remove('hidden');
+  }
+
+  function closeEditEnrollmentModal() {
+    document.getElementById('editEnrollmentModal').classList.add('hidden');
+  }
+
+  function saveEditedEnrollment() {
+    if (currentSessionRole !== 'admin') return alert('غير مسموح');
+    const id = document.getElementById('editEnrId').value;
+    const enr = db.enrollments.find(e => e.id === id);
+    if (!enr) return;
+    const studentName = document.getElementById('editStName').value.trim();
+    const code = document.getElementById('editStCode').value.trim();
+    const subject = document.getElementById('editSubName').value.trim();
+    const amount = Number(document.getElementById('editSubAmount').value);
+    if (!studentName || !code || !subject || !amount) return alert('يرجى التأكد من الاسم والكود والمادة والقيمة');
+
+    enr.studentName = studentName;
+    enr.grade = document.getElementById('editStGrade').value.trim();
+    enr.academicYear = document.getElementById('editStAcademicYear').value.trim();
+    enr.phone = document.getElementById('editStPhone').value.trim();
+    enr.code = code;
+    enr.subject = subject;
+    enr.teacherId = document.getElementById('editSubTeacher').value;
+    enr.payType = document.getElementById('editSubPayType').value;
+    enr.amount = amount;
+    enr.startDate = document.getElementById('editSubStartDate').value || enr.startDate;
+
+    closeEditEnrollmentModal();
+    saveDB();
+    alert('تم حفظ التعديلات بنجاح!');
+  }
+
+  function deleteEnrollment(id) {
+    if (currentSessionRole !== 'admin') return alert('حذف السجلات متاح للأدمن فقط');
+    if (!confirm('حذف هذا التسجيل؟')) return;
+    db.enrollments = db.enrollments.filter(e => e.id !== id);
+    saveDB();
+  }
+
+  function recordPayment() {
+    const enrollmentId = document.getElementById('payEnrollmentSelect').value;
+    const amount = Number(document.getElementById('payAmountInput').value);
+    const date = document.getElementById('payDateInput').value || todayStr();
+    const note = document.getElementById('payNoteInput').value.trim();
+    if (!enrollmentId || !amount) return alert('اختر الطالب وأدخل المبلغ');
+
+    const recordedBy = currentSessionRole === 'admin'
+      ? 'الإدارة (أدمن)'
+      : ((db.account2Name || 'حساب 2').trim() || 'حساب 2');
+
+    db.payments.push({ id: 'P' + Date.now(), enrollmentId, amount, date, note, recordedBy });
+    document.getElementById('payAmountInput').value = '';
+    document.getElementById('payNoteInput').value = '';
+    saveDB();
+    alert(`تم تسجيل الدفعة باسم (${recordedBy}) وإلغاء التنبيه تلقائياً!`);
+  }
+
+  function deletePayment(id) {
+    if (currentSessionRole !== 'admin') return alert('حذف الدفعات متاح للأدمن فقط');
+    if (!confirm('حذف هذه الدفعة؟')) return;
+    db.payments = db.payments.filter(p => p.id !== id);
+    saveDB();
+  }
+
+  function payTeacher(teacherId, remaining) {
+    if (currentSessionRole !== 'admin') return alert('غير مسموح لحساب 2');
+    const teacher = db.teachers.find(t => t.id === teacherId);
+    const val = prompt(`أدخل المبلغ المسلم للأستاذ (${teacher ? teacher.name : ''}) (ل.س):`, remaining > 0 ? remaining : '');
+    if (!val || isNaN(val) || Number(val) <= 0) return;
+    const note = prompt('ملاحظة على هذه الدفعة (مثال: دفعة أولى - تسليم يدوي):', '');
+    const month = document.getElementById('teacherMonthFilter').value || currentMonthStr();
+    db.teacherPayouts.push({
+      id: 'TP' + Date.now(),
+      teacherId,
+      month,
+      amount: Number(val),
+      date: todayStr(),
+      note: (note || '').trim()
+    });
+    saveDB();
+  }
+
+  function deleteTeacherPayout(payoutId) {
+    if (currentSessionRole !== 'admin') return alert('غير مسموح لحساب 2');
+    if (!confirm('حذف هذه الدفعة المسلمة للأستاذ؟')) return;
+    db.teacherPayouts = db.teacherPayouts.filter(x => x.id !== payoutId);
+    saveDB();
+  }
+
+  function refreshAll() {
+    normalizeDBArrays();
+    const tSel = document.getElementById('subTeacher');
+    tSel.innerHTML = '<option value="">-- اختر الأستاذ --</option>' +
+      db.teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${escapeHtml(t.subject)})</option>`).join('');
+
+    const eSel = document.getElementById('payEnrollmentSelect');
+    eSel.innerHTML = db.enrollments.map(e =>
+      `<option value="${escapeHtml(e.id)}">${escapeHtml(e.studentName)} (${escapeHtml(e.grade || '-')}${e.academicYear ? ' - ' + escapeHtml(e.academicYear) : ''}) - مادة: ${escapeHtml(e.subject)}</option>`
+    ).join('');
+
+    const totalPaid = db.payments.reduce((s, p) => s + Number(p.amount), 0);
+    document.getElementById('statTotalPaid').innerText = formatSYP(totalPaid);
+
+    let warnCount = 0, dangerCount = 0, alertsHtml = '';
+    db.enrollments.forEach(e => {
+      const st = getEnrollmentStatus(e);
+      if (st.status === 'warn' || st.status === 'danger') {
+        if (st.status === 'warn') warnCount++; else dangerCount++;
+        const isDanger = st.status === 'danger';
+        const msg = encodeURIComponent(`مرحباً ولي أمر الطالب ${e.studentName}، نذكركم باستحقاق دفعة مادة (${e.subject}) بقيمة ${formatSYP(st.dueAmount)} في ${db.centerName}.`);
+        const waBtn = e.phone ? `<a class="btn-whatsapp" target="_blank" href="https://wa.me/${encodeURIComponent(e.phone)}?text=${msg}">إرسال تذكير واتساب</a>` : '';
+        alertsHtml += `
+          <div class="alert-box ${isDanger ? 'alert-danger' : 'alert-warn'}">
+            <strong>${isDanger ? 'تنبيه أحمر (تأخر شهر):' : 'تنبيه أسبوعي (كل 7 أيام):'}</strong>
+            الطالب <b>${escapeHtml(e.studentName)}</b> (${escapeHtml(e.grade || '-')}) - مادة <b>${escapeHtml(e.subject)}</b> |
+            المطلوب: <b>${formatSYP(st.dueAmount)}</b> | الحالة: ${escapeHtml(st.label)}
+            <div style="margin-top:8px;">${waBtn}</div>
+          </div>`;
+      }
+    });
+    document.getElementById('statWarnCount').innerText = warnCount;
+    document.getElementById('statDangerCount').innerText = dangerCount;
+    document.getElementById('alertsList').innerHTML = alertsHtml || '<p style="color:var(--success); font-weight:700;">لا يوجد أي طلاب متأخرين حالياً.</p>';
+
+    const isAdmin = currentSessionRole === 'admin';
+    document.getElementById('studentsTableBody').innerHTML = db.enrollments.map((e, idx) => {
+      const t = db.teachers.find(x => x.id === e.teacherId);
+      const st = getEnrollmentStatus(e);
+      const badgeClass = st.status === 'paid' ? 'badge-ok' : (st.status === 'warn' ? 'badge-warn' : 'badge-danger');
+      const phoneHtml = e.phone
+        ? `<a class="phone-link" target="_blank" href="https://wa.me/${encodeURIComponent(e.phone)}">${escapeHtml(e.phone)}</a>`
+        : '-';
+      return `<tr>
+        <td><b>${idx + 1}</b></td>
+        <td><b>${escapeHtml(e.code)}</b></td>
+        <td>${escapeHtml(e.studentName)}</td>
+        <td>${escapeHtml(e.grade || '-')}</td>
+        <td>${escapeHtml(e.academicYear || '-')}</td>
+        <td>${phoneHtml}</td>
+        <td>${escapeHtml(e.subject)}</td>
+        <td>${t ? escapeHtml(t.name) : '-'}</td>
+        <td>${e.payType === 'monthly' ? 'شهري' : 'دفعات'}</td>
+        <td>${formatSYP(e.amount)}</td>
+        <td>${escapeHtml(e.startDate || '-')}</td>
+        <td><span class="badge ${badgeClass}">${escapeHtml(st.label)}</span></td>
+        <td>
+          <div class="btn-group-inline">
+            <button class="btn btn-sm btn-pdf" onclick="openStudentStatement('${escapeHtml(e.id)}', false)">كشف</button>
+            <button class="btn btn-sm btn-slate ${isAdmin ? '' : 'hidden'}" onclick="openEditEnrollmentModal('${escapeHtml(e.id)}')">تعديل</button>
+            <button class="btn btn-sm btn-danger ${isAdmin ? '' : 'hidden'}" onclick="deleteEnrollment('${escapeHtml(e.id)}')">حذف</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="13">لا يوجد طلاب مسجلون بعد.</td></tr>';
+
+    document.getElementById('paymentsTableBody').innerHTML = db.payments.slice().reverse().map((p, idx) => {
+      const e = db.enrollments.find(x => x.id === p.enrollmentId) || {};
+      const recorderLabel = p.recordedBy || 'الإدارة (أدمن)';
+      return `<tr>
+        <td><b>${idx + 1}</b></td>
+        <td>${escapeHtml(p.date)}</td>
+        <td>${escapeHtml(e.studentName || '-')}</td>
+        <td>${escapeHtml(e.grade || '-')}</td>
+        <td>${escapeHtml(e.academicYear || '-')}</td>
+        <td>${escapeHtml(e.subject || '-')}</td>
+        <td><b>${formatSYP(p.amount)}</b></td>
+        <td><span class="badge badge-staff">${escapeHtml(recorderLabel)}</span></td>
+        <td>${escapeHtml(p.note || '-')}</td>
+        <td class="${isAdmin ? '' : 'hidden'}"><button class="btn btn-sm btn-danger" onclick="deletePayment('${escapeHtml(p.id)}')">حذف</button></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="10">لا توجد دفعات مسجلة بعد.</td></tr>';
+
+    renderTeachers();
+    renderReportsControls();
+    if (currentSessionRole === 'teacher' && loggedInTeacherId) {
+      renderTeacherPortal();
+    }
+    applyRolePermissions();
+  }
+
+  function calculateTeacherStats(teacher, monthOrAll) {
+    const isAll = !monthOrAll || monthOrAll === 'all';
+    const tEnrIds = db.enrollments.filter(e => e.teacherId === teacher.id).map(e => e.id);
+    const filteredPayments = db.payments.filter(p =>
+      tEnrIds.includes(p.enrollmentId) && (isAll || String(p.date || '').startsWith(monthOrAll))
+    );
+    const paidStudentsCount = new Set(filteredPayments.map(p => p.enrollmentId)).size;
+    const totalCollected = filteredPayments.reduce((s, p) => s + Number(p.amount), 0);
+
+    let dueToTeacher = 0, ruleText = '';
+    if (teacher.calcType === 'percent') {
+      dueToTeacher = Math.round(totalCollected * (teacher.rate / 100));
+      ruleText = `نسبة ${teacher.rate}%`;
+    } else if (teacher.calcType === 'per_student') {
+      dueToTeacher = paidStudentsCount * teacher.rate;
+      ruleText = `${formatSYP(teacher.rate)} / طالب`;
+    } else {
+      if (isAll) {
+        const distinctMonths = new Set([
+          ...filteredPayments.map(p => String(p.date || '').slice(0, 7)),
+          ...db.teacherPayouts.filter(x => x.teacherId === teacher.id && x.month).map(x => x.month)
+        ].filter(Boolean));
+        const monthsCount = Math.max(1, distinctMonths.size);
+        dueToTeacher = teacher.rate * monthsCount;
+        ruleText = `راتب ثابت (${formatSYP(teacher.rate)} × ${monthsCount} شهر)`;
+      } else {
+        dueToTeacher = teacher.rate;
+        ruleText = `راتب ثابت`;
+      }
+    }
+
+    const filteredPayouts = db.teacherPayouts.filter(x =>
+      x.teacherId === teacher.id && (isAll || x.month === monthOrAll)
+    );
+    const paidOut = filteredPayouts.reduce((s, x) => s + Number(x.amount), 0);
+    const rem = dueToTeacher - paidOut;
+
+    return { paidStudentsCount, totalCollected, dueToTeacher, ruleText, paidOut, rem, monthPayments: filteredPayments, monthPayouts: filteredPayouts };
+  }
+
+  function calculateTeacherMonthStats(teacher, month) {
+    return calculateTeacherStats(teacher, month);
+  }
+
+  function renderTeachers() {
+    const month = document.getElementById('teacherMonthFilter').value || currentMonthStr();
+    document.getElementById('teachersTableBody').innerHTML = db.teachers.map(t => {
+      const st = calculateTeacherMonthStats(t, month);
+      return `<tr>
+        <td><b>${escapeHtml(t.name)}</b></td>
+        <td><span class="badge badge-staff">${escapeHtml(t.accessCode || '-')}</span></td>
+        <td>${escapeHtml(t.subject)}</td>
+        <td>${escapeHtml(st.ruleText)} <button class="btn btn-sm" style="background:#475569; padding:3px 7px;" onclick="editTeacherRate('${escapeHtml(t.id)}')">تعديل</button></td>
+        <td>${st.paidStudentsCount}</td><td>${formatSYP(st.totalCollected)}</td>
+        <td><b>${formatSYP(st.dueToTeacher)}</b></td><td>${formatSYP(st.paidOut)}</td>
+        <td style="color:${st.rem > 0 ? 'var(--danger)' : 'var(--success)'}; font-weight:800;">${formatSYP(st.rem)}</td>
+        <td>
+          <div class="btn-group-inline">
+            <button class="btn btn-sm btn-success" onclick="payTeacher('${escapeHtml(t.id)}', ${st.rem})">تسليم</button>
+            <button class="btn btn-sm btn-pdf" onclick="openTeacherStatement('${escapeHtml(t.id)}', '${escapeHtml(month)}', false)">كشف</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('teacherPayoutsTableBody').innerHTML = db.teacherPayouts.slice().reverse().map((po, idx) => {
+      const t = db.teachers.find(x => x.id === po.teacherId);
+      return `<tr>
+        <td><b>${idx + 1}</b></td>
+        <td>${escapeHtml(po.date)}</td>
+        <td>${escapeHtml(po.month || '-')}</td>
+        <td><b>${t ? escapeHtml(t.name) : '-'}</b></td>
+        <td><b>${formatSYP(po.amount)}</b></td>
+        <td>${escapeHtml(po.note || '-')}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteTeacherPayout('${escapeHtml(po.id)}')">حذف</button></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="7">لا توجد دفعات مسلمة للأساتذة بعد.</td></tr>';
+  }
+
+  function renderTeacherPortal() {
+    const teacher = db.teachers.find(t => t.id === loggedInTeacherId);
+    if (!teacher) return;
+    const month = document.getElementById('teacherPortalMonth').value || currentMonthStr();
+    const st = calculateTeacherMonthStats(teacher, month);
+
+    document.getElementById('tPortalName').innerText = teacher.name;
+    document.getElementById('tPortalMeta').innerText = `المادة: ${teacher.subject} | نظام الحساب: ${st.ruleText} | كود الدخول: ${teacher.accessCode}`;
+
+    document.getElementById('tpCollected').innerText = formatSYP(st.totalCollected);
+    document.getElementById('tpDue').innerText = formatSYP(st.dueToTeacher);
+    document.getElementById('tpPaidOut').innerText = formatSYP(st.paidOut);
+    document.getElementById('tpRemaining').innerText = formatSYP(st.rem);
+
+    const allMyPayouts = db.teacherPayouts.filter(x => x.teacherId === teacher.id).slice().reverse();
+    document.getElementById('tpPayoutsBody').innerHTML = allMyPayouts.length
+      ? allMyPayouts.map((po, idx) => `<tr>
+          <td><b>${idx + 1}</b></td>
+          <td>${escapeHtml(po.date)}</td>
+          <td>${escapeHtml(po.month || '-')}</td>
+          <td><b>${formatSYP(po.amount)}</b></td>
+          <td>${escapeHtml(po.note || '-')}</td>
+        </tr>`).join('')
+      : '<tr><td colspan="5">لم يتم تسجيل دفعات مسلمة لك بعد.</td></tr>';
+
+    document.getElementById('tpPaymentsBody').innerHTML = st.monthPayments.length
+      ? st.monthPayments.map((p, idx) => {
+          const enr = db.enrollments.find(e => e.id === p.enrollmentId) || {};
+          return `<tr>
+            <td><b>${idx + 1}</b></td>
+            <td>${escapeHtml(p.date)}</td>
+            <td>${escapeHtml(enr.subject || teacher.subject)}</td>
+            <td><b>${formatSYP(p.amount)}</b></td>
+            <td>${escapeHtml(p.note || '-')}</td>
+          </tr>`;
+        }).join('')
+      : '<tr><td colspan="5">لا توجد دفعات مسجلة لهذا الشهر بعد.</td></tr>';
+  }
+
+  function renderParentView(code) {
+    const enrs = db.enrollments.filter(e => e.code === code);
+    document.getElementById('pStudentTitle').innerText = `الطالب: ${enrs[0].studentName}`;
+    const yr = enrs[0].academicYear ? ` | العام الدراسي: ${enrs[0].academicYear}` : '';
+    const ph = enrs[0].phone ? ` | الهاتف: ${enrs[0].phone}` : '';
+    document.getElementById('pStudentGrade').innerText = `الصف: ${enrs[0].grade || '-'}${yr} | كود الطالب: ${code}${ph}`;
+
+    let alertsHtml = '', enrsHtml = '', allPayments = [];
+    enrs.forEach(e => {
+      const st = getEnrollmentStatus(e);
+      if (st.status === 'warn') {
+        alertsHtml += `<div class="alert-box alert-warn"><b>تذكير أسبوعي بالدفع (الأسبوع #${st.weekNum}):</b> يرجى تسديد قسط مادة <b>${escapeHtml(e.subject)}</b> بقيمة <b>${formatSYP(st.dueAmount)}</b>.</div>`;
+      } else if (st.status === 'danger') {
+        alertsHtml += `<div class="alert-box alert-danger"><b>تنبيه أحمر (تأخر شهر أو أكثر):</b> يوجد قسط متأخر لمادة <b>${escapeHtml(e.subject)}</b> بقيمة <b>${formatSYP(st.dueAmount)}</b>. يرجى مراجعة إدارة المركز.</div>`;
+      }
+
+      const badgeClass = st.status === 'paid' ? 'badge-ok' : (st.status === 'warn' ? 'badge-warn' : 'badge-danger');
+      enrsHtml += `
+        <div style="border:1.5px solid var(--gold-border); background:#fffdf8; border-radius:12px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>مادة: ${escapeHtml(e.subject)}</strong> (${e.payType === 'monthly' ? 'قسط شهري' : 'نظام دفعات'})<br>
+            <span style="font-size:0.84rem; color:var(--muted);">العام الدراسي: ${escapeHtml(e.academicYear || '-')} | تاريخ بدء الطالب: ${escapeHtml(e.startDate)} | القيمة: ${formatSYP(e.amount)}</span>
+          </div>
+          <span class="badge ${badgeClass}">${escapeHtml(st.label)}</span>
+        </div>`;
+
+      db.payments.filter(p => p.enrollmentId === e.id).forEach(p => allPayments.push({ ...p, subject: e.subject }));
+    });
+
+    document.getElementById('pAlertsArea').innerHTML = alertsHtml;
+    document.getElementById('pEnrollmentsArea').innerHTML = enrsHtml;
+    document.getElementById('pPaymentsBody').innerHTML = allPayments.length
+      ? allPayments.map((p, idx) => `<tr><td><b>${idx + 1}</b></td><td>${escapeHtml(p.subject)}</td><td><b>${formatSYP(p.amount)}</b></td><td>${escapeHtml(p.date)}</td><td>${escapeHtml(p.note || '-')}</td></tr>`).join('')
+      : '<tr><td colspan="5">لا توجد دفعات مسجلة بعد.</td></tr>';
+  }
+
+  /* ================== قسم التقارير وسجل المواد والطباعة / PDF ================== */
+
+  function renderReportsControls() {
+    // 1. فلاتر سجل الطلاب حسب المادة
+    const subjSel = document.getElementById('rosterSubjectFilter');
+    const yearSel = document.getElementById('rosterYearFilter');
+    const gradeSel = document.getElementById('rosterGradeFilter');
+    if (!subjSel) return;
+
+    const prevSubj = subjSel.value;
+    const prevYear = yearSel.value;
+    const prevGrade = gradeSel.value;
+
+    const subjects = [...new Set([
+      ...db.enrollments.map(e => (e.subject || '').trim()),
+      ...db.teachers.map(t => (t.subject || '').trim())
+    ].filter(Boolean))];
+
+    const years = [...new Set(db.enrollments.map(e => (e.academicYear || '').trim()).filter(Boolean))];
+    const grades = [...new Set(db.enrollments.map(e => (e.grade || '').trim()).filter(Boolean))];
+
+    subjSel.innerHTML = '<option value="ALL">جميع المواد</option>' +
+      subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    if (subjects.includes(prevSubj)) subjSel.value = prevSubj;
+
+    yearSel.innerHTML = '<option value="ALL">جميع الأعوام الدراسية</option>' +
+      years.map(y => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join('');
+    if (years.includes(prevYear)) yearSel.value = prevYear;
+
+    gradeSel.innerHTML = '<option value="ALL">جميع الصفوف</option>' +
+      grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+    if (grades.includes(prevGrade)) gradeSel.value = prevGrade;
+
+    renderSubjectRoster();
+
+    // 2. قوائم كشف حساب طالب لمادة محددة
+    const stSel = document.getElementById('repStudentSelect');
+    const prevStCode = stSel.value;
+    const uniqueStudents = [];
+    const seenCodes = new Set();
+    db.enrollments.forEach(e => {
+      if (!seenCodes.has(e.code)) {
+        seenCodes.add(e.code);
+        uniqueStudents.push({ code: e.code, name: e.studentName, grade: e.grade });
+      }
+    });
+    stSel.innerHTML = uniqueStudents.length
+      ? uniqueStudents.map(s => `<option value="${escapeHtml(s.code)}">${escapeHtml(s.name)} (كود: ${escapeHtml(s.code)})</option>`).join('')
+      : '<option value="">لا يوجد طلاب مسجلون</option>';
+    if (seenCodes.has(prevStCode)) stSel.value = prevStCode;
+    updateReportStudentSubjects();
+
+    // 3. قائمة كشف حساب أستاذ
+    const tRepSel = document.getElementById('repTeacherSelect');
+    const prevTId = tRepSel.value;
+    tRepSel.innerHTML = db.teachers.length
+      ? db.teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${escapeHtml(t.subject)})</option>`).join('')
+      : '<option value="">لا يوجد أساتذة</option>';
+    if (db.teachers.some(t => t.id === prevTId)) tRepSel.value = prevTId;
+  }
+
+  function getFilteredRoster() {
+    const subj = document.getElementById('rosterSubjectFilter').value || 'ALL';
+    const yr = document.getElementById('rosterYearFilter').value || 'ALL';
+    const gr = document.getElementById('rosterGradeFilter').value || 'ALL';
+
+    return db.enrollments.filter(e => {
+      const okSubj = subj === 'ALL' || (e.subject || '').trim() === subj;
+      const okYr = yr === 'ALL' || (e.academicYear || '').trim() === yr;
+      const okGr = gr === 'ALL' || (e.grade || '').trim() === gr;
+      return okSubj && okYr && okGr;
+    });
+  }
+
+  function renderSubjectRoster() {
+    const list = getFilteredRoster();
+    const subj = document.getElementById('rosterSubjectFilter').value || 'ALL';
+    const yr = document.getElementById('rosterYearFilter').value || 'ALL';
+    const gr = document.getElementById('rosterGradeFilter').value || 'ALL';
+
+    document.getElementById('rosterSummaryStrip').innerText =
+      `المادة: ${subj === 'ALL' ? 'الكل' : subj}  |  العام الدراسي: ${yr === 'ALL' ? 'الكل' : yr}  |  الصف: ${gr === 'ALL' ? 'الكل' : gr}  |  عدد المسجلين: ${list.length}`;
+
+    document.getElementById('rosterTableBody').innerHTML = list.map((e, idx) => {
+      const t = db.teachers.find(x => x.id === e.teacherId);
+      const st = getEnrollmentStatus(e);
+      const badgeClass = st.status === 'paid' ? 'badge-ok' : (st.status === 'warn' ? 'badge-warn' : 'badge-danger');
+      return `<tr>
+        <td><b>${idx + 1}</b></td>
+        <td><b>${escapeHtml(e.code)}</b></td>
+        <td>${escapeHtml(e.studentName)}</td>
+        <td>${escapeHtml(e.grade || '-')}</td>
+        <td>${escapeHtml(e.academicYear || '-')}</td>
+        <td style="direction:ltr; text-align:right;">${escapeHtml(e.phone || '-')}</td>
+        <td>${escapeHtml(e.subject)}</td>
+        <td>${t ? escapeHtml(t.name) : '-'}</td>
+        <td>${escapeHtml(e.startDate || '-')}</td>
+        <td>${formatSYP(e.amount)}</td>
+        <td><span class="badge ${badgeClass}">${escapeHtml(st.label)}</span></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="11">لا توجد سجلات مطابقة لهذا التصفية.</td></tr>';
+  }
+
+  function updateReportStudentSubjects() {
+    const code = document.getElementById('repStudentSelect').value;
+    const subSel = document.getElementById('repStudentSubjectSelect');
+    const enrs = db.enrollments.filter(e => e.code === code);
+    subSel.innerHTML = enrs.length
+      ? enrs.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.subject)} - ${escapeHtml(e.grade || '-')}${e.academicYear ? ' (' + escapeHtml(e.academicYear) + ')' : ''}</option>`).join('')
+      : '<option value="">لا توجد مواد مسجلة</option>';
+  }
+
+  function toggleRepTeacherMonth() {
+    const scope = document.getElementById('repTeacherScope').value;
+    document.getElementById('repTeacherMonthWrap').classList.toggle('hidden', scope === 'all');
+  }
+
+  function buildPrintHeader(docTitle, docSubtitle) {
+    const cname = escapeHtml(db.centerName || 'مركز أوبيتال التعليمي');
+    const logo = escapeHtml((db.logoSrc || 'logo.png').trim() || 'logo.png');
+    return `
+      <div class="ps-header">
+        <div class="ps-brand">
+          <img class="ps-logo" src="${logo}" alt="شعار" onerror="this.style.display='none'">
+          <div>
+            <h2 class="ps-center-name">${cname}</h2>
+            <div class="ps-doc-title">${escapeHtml(docTitle)}</div>
+          </div>
+        </div>
+        <div class="ps-meta-box">
+          <div><b>تاريخ الإصدار:</b> ${todayStr()}</div>
+          ${docSubtitle ? `<div>${escapeHtml(docSubtitle)}</div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function buildPrintFooter() {
+    return `
+      <div class="ps-footer">
+        <div><b>${escapeHtml(db.centerName || 'مركز أوبيتال التعليمي')}</b> - نسخة صادرة إلكترونياً</div>
+        <div>توقيع الإدارة: ____________________</div>
+        <div>توقيع المستلم: ____________________</div>
+      </div>`;
+  }
+
+  function openPrintModal(htmlContent, modalTitle, filename, autoDownloadPdf = false) {
+    document.getElementById('printModalHeading').innerText = modalTitle;
+    document.getElementById('printSheet').innerHTML = htmlContent;
+    currentReportFilename = sanitizeFilename(filename);
+    document.getElementById('printModal').classList.remove('hidden');
+    if (autoDownloadPdf) {
+      setTimeout(() => downloadCurrentReportPDF(), 250);
+    }
+  }
+
+  function closePrintModal() {
+    document.getElementById('printModal').classList.add('hidden');
+  }
+
+  function executePrint() {
+    window.print();
+  }
+
+  async function downloadCurrentReportPDF() {
+    const btn = document.getElementById('downloadPdfBtn');
+    const el = document.getElementById('printSheet');
+    if (!el) return;
+
+    if (typeof html2pdf === 'undefined') {
+      alert('مكتبة إنشاء PDF تحتاج اتصالاً بالإنترنت؛ سيتم فتح نافذة الطباعة ويمكنكِ اختيار "حفظ بتنسيق PDF / Save as PDF".');
+      window.print();
+      return;
+    }
+
+    const oldText = btn.innerText;
+    btn.disabled = true;
+    btn.innerText = 'جاري تجهيز PDF...';
+
+    // لتفادي خطأ أمان المتصفح عند الفتح المحلي (content:// أو file://) مع شعار غير مدمج
+    const localProtocol = location.protocol === 'file:' || location.protocol === 'content:';
+    const imgs = Array.from(el.querySelectorAll('img'));
+    const hiddenTemporarily = [];
+    if (localProtocol) {
+      imgs.forEach(img => {
+        if (!String(img.getAttribute('src') || '').startsWith('data:')) {
+          hiddenTemporarily.push({ img, prev: img.style.display });
+          img.style.display = 'none';
+        }
+      });
+    }
+
+    try {
+      await html2pdf().set({
+        margin: [8, 8, 8, 8],
+        filename: `${currentReportFilename}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, logging: false },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(el).save();
+    } catch (err) {
+      console.error('PDF generation fallback:', err);
+      alert('تعذر تنزيل PDF مباشرة في هذا المتصفح، سيتم فتح نافذة الطباعة لتختاري منها "حفظ بتنسيق PDF".');
+      window.print();
+    } finally {
+      hiddenTemporarily.forEach(item => { item.img.style.display = item.prev; });
+      btn.disabled = false;
+      btn.innerText = oldText;
+    }
+  }
+
+  // كشف حساب طالب لمادة محددة
+  function openStudentStatementFromPicker(autoPdf = false) {
+    const enrId = document.getElementById('repStudentSubjectSelect').value;
+    if (!enrId) return alert('يرجى اختيار طالب ومادة أولاً');
+    openStudentStatement(enrId, autoPdf);
+  }
+
+  function openStudentStatement(enrId, autoPdf = false) {
+    const enr = db.enrollments.find(e => e.id === enrId);
+    if (!enr) return alert('لم يتم العثور على هذا السجل');
+    const teacher = db.teachers.find(t => t.id === enr.teacherId);
+    const st = getEnrollmentStatus(enr);
+    const enrPayments = db.payments.filter(p => p.enrollmentId === enr.id);
+    const totalPaid = enrPayments.reduce((s, p) => s + Number(p.amount), 0);
+
+    const rowsHtml = enrPayments.length
+      ? enrPayments.map((p, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(p.date)}</td>
+            <td><b>${formatSYP(p.amount)}</b></td>
+            <td>${escapeHtml(p.recordedBy || 'الإدارة (أدمن)')}</td>
+            <td>${escapeHtml(p.note || '-')}</td>
+          </tr>`).join('')
+      : '<tr><td colspan="5" style="text-align:center;">لا توجد دفعات مسددة لهذه المادة حتى الآن.</td></tr>';
+
+    const html = `
+      ${buildPrintHeader('كشف حساب طالب لمادة محددة', `كود الطالب: ${enr.code}`)}
+      <div class="ps-info-grid">
+        <div class="ps-info-item"><span>اسم الطالب: </span><strong>${escapeHtml(enr.studentName)}</strong></div>
+        <div class="ps-info-item"><span>الصف الدراسي: </span><strong>${escapeHtml(enr.grade || '-')}</strong></div>
+        <div class="ps-info-item"><span>العام الدراسي: </span><strong>${escapeHtml(enr.academicYear || '-')}</strong></div>
+        <div class="ps-info-item"><span>رقم الهاتف: </span><strong style="direction:ltr; display:inline-block;">${escapeHtml(enr.phone || '-')}</strong></div>
+        <div class="ps-info-item"><span>المادة الدراسية: </span><strong>${escapeHtml(enr.subject)}</strong></div>
+        <div class="ps-info-item"><span>الأستاذ المسؤول: </span><strong>${teacher ? escapeHtml(teacher.name) : '-'}</strong></div>
+        <div class="ps-info-item"><span>نظام الدفع: </span><strong>${enr.payType === 'monthly' ? 'شهري' : 'دفعات / كورس'}</strong></div>
+        <div class="ps-info-item"><span>تاريخ التسجيل: </span><strong>${escapeHtml(enr.startDate || '-')}</strong></div>
+      </div>
+
+      <div class="ps-stats-row">
+        <div class="ps-stat"><small>قيمة القسط / الكورس</small><b>${formatSYP(enr.amount)}</b></div>
+        <div class="ps-stat"><small>إجمالي المدفوع</small><b style="color:#15803d;">${formatSYP(totalPaid)}</b></div>
+        <div class="ps-stat"><small>المبلغ المستحق حالياً</small><b style="color:${st.dueAmount > 0 ? '#b91c1c' : '#15803d'};">${formatSYP(st.dueAmount)}</b></div>
+        <div class="ps-stat"><small>الحالة المالية</small><b>${escapeHtml(st.label)}</b></div>
+      </div>
+
+      <div class="ps-section-title">جدول الدفعات المسددة للمادة (${enrPayments.length} دفعة)</div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>تاريخ الدفع</th><th>المبلغ المدفوع</th><th>سُجِّلت بواسطة</th><th>ملاحظة</th></tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      ${buildPrintFooter()}
+    `;
+
+    openPrintModal(
+      html,
+      `كشف حساب الطالب: ${enr.studentName} - ${enr.subject}`,
+      `كشف_طالب_${enr.studentName}_${enr.subject}_${todayStr()}`,
+      autoPdf
+    );
+  }
+
+  // كشف حساب وسجل دفعات أستاذ
+  function openTeacherStatementFromPicker(autoPdf = false) {
+    if (currentSessionRole !== 'admin') return alert('غير مسموح');
+    const teacherId = document.getElementById('repTeacherSelect').value;
+    if (!teacherId) return alert('يرجى اختيار أستاذ أولاً');
+    const scope = document.getElementById('repTeacherScope').value;
+    const monthVal = scope === 'all' ? 'all' : (document.getElementById('repTeacherMonth').value || currentMonthStr());
+    openTeacherStatement(teacherId, monthVal, autoPdf);
+  }
+
+  function openOwnTeacherPortalReport(autoPdf = false) {
+    if (!loggedInTeacherId) return;
+    const monthVal = document.getElementById('teacherPortalMonth').value || currentMonthStr();
+    openTeacherStatement(loggedInTeacherId, monthVal, autoPdf);
+  }
+
+  function openTeacherStatement(teacherId, monthOrAll, autoPdf = false) {
+    const teacher = db.teachers.find(t => t.id === teacherId);
+    if (!teacher) return alert('لم يتم العثور على الأستاذ');
+    const isAll = !monthOrAll || monthOrAll === 'all';
+    const periodLabel = isAll ? 'كامل السجل (كل الأشهر)' : `شهر ${monthOrAll}`;
+    const st = calculateTeacherStats(teacher, monthOrAll);
+
+    const payoutsRows = st.monthPayouts.length
+      ? st.monthPayouts.map((po, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(po.date)}</td>
+            <td>${escapeHtml(po.month || '-')}</td>
+            <td><b>${formatSYP(po.amount)}</b></td>
+            <td>${escapeHtml(po.note || '-')}</td>
+          </tr>`).join('')
+      : '<tr><td colspan="5" style="text-align:center;">لا توجد دفعات مسلمة للأستاذ في هذه الفترة.</td></tr>';
+
+    const studentPaymentsRows = st.monthPayments.length
+      ? st.monthPayments.map((p, idx) => {
+          const enr = db.enrollments.find(e => e.id === p.enrollmentId) || {};
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${escapeHtml(p.date)}</td>
+              <td>${escapeHtml(enr.studentName || '-')}</td>
+              <td>${escapeHtml(enr.grade || '-')}</td>
+              <td>${escapeHtml(enr.academicYear || '-')}</td>
+              <td>${escapeHtml(enr.subject || teacher.subject)}</td>
+              <td><b>${formatSYP(p.amount)}</b></td>
+              <td>${escapeHtml(p.note || '-')}</td>
+            </tr>`;
+        }).join('')
+      : '<tr><td colspan="8" style="text-align:center;">لا توجد دفعات طلاب مسجلة لهذا الأستاذ في هذه الفترة.</td></tr>';
+
+    const html = `
+      ${buildPrintHeader('كشف حساب وسجل دفعات أستاذ', `الفترة: ${periodLabel}`)}
+      <div class="ps-info-grid">
+        <div class="ps-info-item"><span>اسم الأستاذ: </span><strong>${escapeHtml(teacher.name)}</strong></div>
+        <div class="ps-info-item"><span>المادة: </span><strong>${escapeHtml(teacher.subject)}</strong></div>
+        <div class="ps-info-item"><span>كود الدخول: </span><strong>${escapeHtml(teacher.accessCode || '-')}</strong></div>
+        <div class="ps-info-item"><span>نظام المحاسبة: </span><strong>${escapeHtml(st.ruleText)}</strong></div>
+        <div class="ps-info-item"><span>عدد الطلاب الدافعين: </span><strong>${st.paidStudentsCount}</strong></div>
+        <div class="ps-info-item"><span>الفترة المالية: </span><strong>${escapeHtml(periodLabel)}</strong></div>
+      </div>
+
+      <div class="ps-stats-row">
+        <div class="ps-stat"><small>إجمالي تحصيل الطلاب</small><b>${formatSYP(st.totalCollected)}</b></div>
+        <div class="ps-stat"><small>إجمالي مستحقات الأستاذ</small><b>${formatSYP(st.dueToTeacher)}</b></div>
+        <div class="ps-stat"><small>المبالغ المسلمة له</small><b style="color:#15803d;">${formatSYP(st.paidOut)}</b></div>
+        <div class="ps-stat"><small>الرصيد المتبقي</small><b style="color:${st.rem > 0 ? '#b91c1c' : '#15803d'};">${formatSYP(st.rem)}</b></div>
+      </div>
+
+      <div class="ps-section-title">أولاً: سجل الدفعات المسلمة للأستاذ (${st.monthPayouts.length} دفعة)</div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>تاريخ التسليم</th><th>الشهر</th><th>المبلغ المسلم</th><th>ملاحظة</th></tr>
+        </thead>
+        <tbody>${payoutsRows}</tbody>
+      </table>
+
+      <div class="ps-section-title">ثانياً: تفاصيل دفعات الطلاب المسددة لمواد الأستاذ (${st.monthPayments.length} دفعة)</div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>التاريخ</th><th>الطالب</th><th>الصف</th><th>العام الدراسي</th><th>المادة</th><th>المبلغ</th><th>ملاحظة</th></tr>
+        </thead>
+        <tbody>${studentPaymentsRows}</tbody>
+      </table>
+      ${buildPrintFooter()}
+    `;
+
+    openPrintModal(
+      html,
+      `كشف حساب الأستاذ: ${teacher.name} (${periodLabel})`,
+      `كشف_استاذ_${teacher.name}_${isAll ? 'الكل' : monthOrAll}`,
+      autoPdf
+    );
+  }
+
+  // سجل الطلاب المسجلين حسب المادة
+  function openSubjectRosterReport(autoPdf = false) {
+    const list = getFilteredRoster();
+    const subj = document.getElementById('rosterSubjectFilter').value || 'ALL';
+    const yr = document.getElementById('rosterYearFilter').value || 'ALL';
+    const gr = document.getElementById('rosterGradeFilter').value || 'ALL';
+
+    const subjTitle = subj === 'ALL' ? 'جميع المواد' : `مادة ${subj}`;
+    const yrTitle = yr === 'ALL' ? 'جميع الأعوام' : yr;
+    const grTitle = gr === 'ALL' ? 'جميع الصفوف' : gr;
+
+    const rowsHtml = list.length
+      ? list.map((e, idx) => {
+          const t = db.teachers.find(x => x.id === e.teacherId);
+          const st = getEnrollmentStatus(e);
+          return `
+            <tr>
+              <td><b>${idx + 1}</b></td>
+              <td><b>${escapeHtml(e.code)}</b></td>
+              <td>${escapeHtml(e.studentName)}</td>
+              <td>${escapeHtml(e.grade || '-')}</td>
+              <td>${escapeHtml(e.academicYear || '-')}</td>
+              <td style="direction:ltr; text-align:right;">${escapeHtml(e.phone || '-')}</td>
+              <td>${escapeHtml(e.subject)}</td>
+              <td>${t ? escapeHtml(t.name) : '-'}</td>
+              <td>${escapeHtml(e.startDate || '-')}</td>
+              <td>${formatSYP(e.amount)}</td>
+              <td>${escapeHtml(st.label)}</td>
+            </tr>`;
+        }).join('')
+      : '<tr><td colspan="11" style="text-align:center;">لا يوجد طلاب مسجلون وفق هذه التصفية.</td></tr>';
+
+    const html = `
+      ${buildPrintHeader(`سجل الطلاب المسجلين - ${subjTitle}`, `العام الدراسي: ${yrTitle}`)}
+      <div class="ps-info-grid">
+        <div class="ps-info-item"><span>المادة: </span><strong>${escapeHtml(subjTitle)}</strong></div>
+        <div class="ps-info-item"><span>العام الدراسي: </span><strong>${escapeHtml(yrTitle)}</strong></div>
+        <div class="ps-info-item"><span>الصف: </span><strong>${escapeHtml(grTitle)}</strong></div>
+        <div class="ps-info-item"><span>إجمالي عدد الطلاب: </span><strong>${list.length}</strong></div>
+      </div>
+
+      <div class="ps-section-title">كشف أسماء وأرقام هواتف الطلاب المسجلين</div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>الكود</th><th>اسم الطالب</th><th>الصف</th><th>العام الدراسي</th>
+            <th>رقم الهاتف</th><th>المادة</th><th>الأستاذ</th><th>تاريخ التسجيل</th><th>القسط</th><th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      ${buildPrintFooter()}
+    `;
+
+    openPrintModal(
+      html,
+      `سجل الطلاب - ${subjTitle}`,
+      `سجل_طلاب_${subj === 'ALL' ? 'كل_المواد' : subj}_${yr === 'ALL' ? todayStr() : yr}`,
+      autoPdf
+    );
+  }
+
+  /* ================== الإعدادات والنسخ الاحتياطي ================== */
+
+  function saveSettings() {
+    if (currentSessionRole !== 'admin') return alert('غير مسموح لحساب 2');
+    const cname = document.getElementById('centerNameInput').value.trim();
+    const acc2 = document.getElementById('account2NameInput').value.trim();
+    const logoVal = document.getElementById('logoPathInput').value.trim();
+    const url = document.getElementById('firebaseUrlInput').value.trim();
+    const pass = document.getElementById('newAdminPass').value.trim();
+    const acc2Pass = document.getElementById('newAccount2PassInput').value.trim();
+    if (cname) db.centerName = cname;
+    db.account2Name = acc2 || 'حساب 2';
+    if (logoVal && logoVal !== 'صورة مختارة من الجهاز') {
+      db.logoSrc = logoVal;
+    }
+    db.firebaseUrl = url || DEFAULT_FIREBASE_URL;
+    if (pass) db.adminPass = pass;
+    if (acc2Pass) db.account2Pass = acc2Pass;
+    document.getElementById('newAdminPass').value = '';
+    document.getElementById('newAccount2PassInput').value = '';
+    saveDB();
+    alert('تم حفظ إعدادات المركز بنجاح');
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `orbital_backup_${todayStr()}.json`;
+    a.click();
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      db = { ...db, ...JSON.parse(ev.target.result) };
+      normalizeDBArrays();
+      ensureTeacherCodes();
+      saveDB();
+      alert('تم استيراد النسخة الاحتياطية بنجاح');
+    };
+    reader.readAsText(file);
+  }
+
+  document.getElementById('stAcademicYear').value = defaultAcademicYear();
+  document.getElementById('subStartDate').value = todayStr();
+  document.getElementById('payDateInput').value = todayStr();
+  document.getElementById('teacherMonthFilter').value = currentMonthStr();
+  document.getElementById('teacherPortalMonth').value = currentMonthStr();
+  document.getElementById('repTeacherMonth').value = currentMonthStr();
+
+  loadDB().then(() => {
+    document.getElementById('firebaseUrlInput').value = db.firebaseUrl || DEFAULT_FIREBASE_URL;
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
